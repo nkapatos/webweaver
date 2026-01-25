@@ -34,6 +34,14 @@ module.exports = defineConfig([
           style: 'kebab-case',
         },
       ],
+      // Enforce OnPush change detection strategy
+      '@angular-eslint/prefer-on-push-component-change-detection': 'error',
+      // Disallow @HostBinding/@HostListener - use host metadata instead
+      '@angular-eslint/no-host-metadata-property': 'off',
+      // Prefer standalone components
+      '@angular-eslint/prefer-standalone': 'error',
+      // Prefer signals: output() over @Output
+      '@angular-eslint/prefer-output-readonly': 'error',
     },
   },
   {
