@@ -1,0 +1,25 @@
+version: '3'
+
+vars:
+  TS_GEN_DIR: src/gen
+  SERVER_PROTO_DIR: ../server/proto/mind
+
+tasks:
+  types:
+    desc: Generate TypeScript types from mindweaver server protos
+    preconditions:
+      - sh: command -v buf
+        msg: "buf is not installed. Install with: brew install bufbuild/buf/buf"
+      - sh: test -d {{.SERVER_PROTO_DIR}}
+        msg: "Server proto directory not found at {{.SERVER_PROTO_DIR}}. Clone the server repo as a sibling."
+    cmds:
+      - buf generate
+    sources:
+      - '{{.SERVER_PROTO_DIR}}/**/*.proto'
+    generates:
+      - '{{.TS_GEN_DIR}}/**/*_pb.ts'
+
+  types:clean:
+    desc: Remove generated TypeScript files
+    cmds:
+      - rm -rf {{.TS_GEN_DIR}}
