@@ -9,9 +9,9 @@ tasks:
     desc: Generate TypeScript types from mindweaver server protos
     preconditions:
       - sh: command -v buf
-        msg: "buf is not installed. Install with: brew install bufbuild/buf/buf"
+        msg: 'buf is not installed. Install with: brew install bufbuild/buf/buf'
       - sh: test -d {{.SERVER_PROTO_DIR}}
-        msg: "Server proto directory not found at {{.SERVER_PROTO_DIR}}. Clone the server repo as a sibling."
+        msg: 'Server proto directory not found at {{.SERVER_PROTO_DIR}}. Clone the server repo as a sibling.'
     cmds:
       - buf generate
     sources:
@@ -23,3 +23,23 @@ tasks:
     desc: Remove generated TypeScript files
     cmds:
       - rm -rf {{.TS_GEN_DIR}}
+
+  lint:
+    desc: Lint TypeScript and Angular templates with ESLint
+    cmds:
+      - bun run ng lint
+
+  format:
+    desc: Format files with Prettier
+    cmds:
+      - bun run prettier --write .
+
+  format:check:
+    desc: Check formatting without modifying
+    cmds:
+      - bun run prettier --check .
+
+  test:
+    desc: Run Vitest tests
+    cmds:
+      - bun run ng test
