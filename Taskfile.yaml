@@ -43,3 +43,23 @@ tasks:
     desc: Run Vitest tests
     cmds:
       - bun run ng test
+
+  typecheck:
+    desc: Run TypeScript type checking
+    cmds:
+      - bun run tsc --noEmit
+
+  build:
+    desc: Build production bundle
+    cmds:
+      - bun run ng build
+
+  ci:
+    desc: Run all CI checks
+    cmds:
+      - task: types
+      - task: format:check
+      - task: lint
+      - task: typecheck
+      - bun run ng test --watch=false
+      - task: build
