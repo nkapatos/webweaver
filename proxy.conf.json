@@ -1,0 +1,7 @@
+{
+  "/mind.v3": {
+    "target": "http://localhost:9421",
+    "secure": false,
+    "changeOrigin": true
+  }
+}
