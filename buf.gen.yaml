@@ -1,11 +1,12 @@
 # buf.gen.yaml - Generate TypeScript client stubs from mindweaver server protos
 #
 # Prerequisites:
-#   - Server repo must be cloned as sibling: ../server/proto/mind
 #   - Dependencies installed: bun install
 #   - buf CLI installed: https://buf.build/docs/installation
 #
-# Usage: task types (or: buf generate)
+# Usage:
+#   task types                          # uses default path ../server/proto/mind
+#   buf generate <proto-dir>            # direct CLI usage
 version: v2
 clean: true
 plugins:
@@ -13,5 +14,3 @@ plugins:
     out: src/gen
     opt: target=ts
     include_imports: true
-inputs:
-  - directory: ../server/proto/mind

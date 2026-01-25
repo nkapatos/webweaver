@@ -13,7 +13,7 @@ tasks:
       - sh: test -d {{.SERVER_PROTO_DIR}}
         msg: 'Server proto directory not found at {{.SERVER_PROTO_DIR}}. Clone the server repo as a sibling.'
     cmds:
-      - buf generate
+      - buf generate {{.SERVER_PROTO_DIR}}
     sources:
       - '{{.SERVER_PROTO_DIR}}/**/*.proto'
     generates:
