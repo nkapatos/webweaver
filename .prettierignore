@@ -1,0 +1,12 @@
+# Generated code
+src/gen/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.angular/
+
+# Lock files
+bun.lock

@@ -1,4 +1,3 @@
-
 You are an expert in TypeScript, Angular, and scalable web application development. You write functional, maintainable, performant, and accessible code following Angular and TypeScript best practices.
 
 ## TypeScript Best Practices
@@ -56,6 +55,7 @@ You are an expert in TypeScript, Angular, and scalable web application developme
 - Use the `inject()` function instead of constructor injection
 
 ### Codebase Preferences
+
 - follow always the same order when adding properties in classes. Default order of public/private/static, then implementation methods, then component lifecycle methods and finally the constructor
 - When you need to implement logic that might require an external library always evaluate first if it is actually need it, then if it can be done with angular cdk. If none of these can fit the bill the prompt the user for instructions
 - It is important to retain DRY principles and clearly separate smart and dummy components. Reusability is key and you should leverage all the tooling the framework provides.
